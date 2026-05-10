@@ -1,4 +1,4 @@
 org/pragna/controller/TodoController.class
 org/pragna/service/TodoService.class
-org/pragna/TodoApp.class
 org/pragna/model/Todo.class
+org/pragna/TodoApp.class

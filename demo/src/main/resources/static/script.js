@@ -1,12 +1,12 @@
 const API_URL = "http://localhost:8080/api";
-
+let todos = [];
 
 // FETCH TODOS
 async function fetchTodos() {
 
     const response = await fetch(API_URL + "/");
 
-    const todos = await response.json();
+    todos = await response.json();
 
     const todoList = document.getElementById("todoList");
 
@@ -66,7 +66,7 @@ async function fetchTodos() {
 async function addTodo() {
 
     // RANDOM INTEGER ID
-    const id = Math.floor(Math.random() * 100000);
+    const id = todos.length+1;
 
     const title = document.getElementById("title").value;
 

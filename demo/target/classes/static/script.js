@@ -1,24 +1,57 @@
-const API_URL = "http://localhost:8080";
+const API_URL = "http://localhost:8080/api";
 
+
+// FETCH TODOS
 async function fetchTodos() {
+
     const response = await fetch(API_URL + "/");
+
     const todos = await response.json();
 
     const todoList = document.getElementById("todoList");
+
     todoList.innerHTML = "";
 
     todos.forEach(todo => {
+
         const div = document.createElement("div");
 
         div.className = "todo-item";
 
         div.innerHTML = `
-            <h3>${todo.title}</h3>
-            <p>${todo.description}</p>
-            <p>Completed: ${todo.completed}</p>
 
-            <button class="delete-btn"
-                onclick="deleteTodo(${todo.id})">
+            <div class="todo-header">
+
+                <h3 class="${todo.completed ? 'completed' : ''}">
+                    ${todo.title}
+                </h3>
+
+                <input
+                    type="checkbox"
+                    ${todo.completed ? "checked" : ""}
+                    onchange="toggleCompleted(
+                        ${todo.id},
+                        '${todo.title}',
+                        '${todo.description}',
+                        this.checked
+                    )"
+                >
+
+            </div>
+
+            <p>${todo.description}</p>
+
+            <p>
+                Status:
+                <span class="${todo.completed ? 'done' : 'pending'}">
+                    ${todo.completed ? "Completed" : "Pending"}
+                </span>
+            </p>
+
+            <button
+                class="delete-btn"
+                onclick="deleteTodo(${todo.id})"
+            >
                 Delete
             </button>
         `;
@@ -27,41 +60,96 @@ async function fetchTodos() {
     });
 }
 
+
+
+// ADD TODO
 async function addTodo() {
 
-    const id = document.getElementById("id").value;
+    // RANDOM INTEGER ID
+    const id = Math.floor(Math.random() * 100000);
+
     const title = document.getElementById("title").value;
+
     const description = document.getElementById("description").value;
 
+
     const todo = {
-        id: parseInt(id),
+
+        id: id,
+
         title: title,
+
         description: description,
+
         completed: false
     };
 
+
     await fetch(API_URL + "/add", {
+
         method: "POST",
+
         headers: {
             "Content-Type": "application/json"
         },
+
         body: JSON.stringify(todo)
     });
 
+
     fetchTodos();
 
-    document.getElementById("id").value = "";
+
     document.getElementById("title").value = "";
+
     document.getElementById("description").value = "";
 }
 
+
+
+// UPDATE COMPLETED STATUS
+async function toggleCompleted(id, title, description, completed) {
+
+    const updatedTodo = {
+
+        id: id,
+
+        title: title,
+
+        description: description,
+
+        completed: completed
+    };
+
+
+    await fetch(API_URL + "/update/" + id, {
+
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(updatedTodo)
+    });
+
+
+    fetchTodos();
+}
+
+
+
+// DELETE TODO
 async function deleteTodo(id) {
 
     await fetch(API_URL + "/delete/" + id, {
+
         method: "DELETE"
     });
 
     fetchTodos();
 }
 
+
+// INITIAL LOAD
 fetchTodos();

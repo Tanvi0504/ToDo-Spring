@@ -18,7 +18,7 @@ public class TodoService {
     private List<Todo> todos = new ArrayList<>();
     
 
-    public List<Todo> getAllTodos() {
+    public TodoService() {
         try{
             if (DAT_FILE_PATH.toFile().exists()) {
                 Todo[] todoArray = objectMapper.readValue(DAT_FILE_PATH.toFile(), Todo[].class);
@@ -28,8 +28,8 @@ public class TodoService {
             e.printStackTrace();
         }
 
-
-    
+    }
+    public List<Todo> getAllTodos() {
         if (todos.isEmpty()) {
             // todos.add(new Todo(1, "Buy groceries", "Milk, Bread, Eggs", false));
             // todos.add(new Todo(2, "Read a book", "Finish reading 'The Great Gatsby'", false));
